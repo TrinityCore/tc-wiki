@@ -1,10 +1,10 @@
 ---
 title: TaxiNodes.dbc
-description:
-published: true
-date: 2023-09-30CEST01:03:36.000Z
+description: ''
 tags: dbc, database client, 3.3.5, 3.3.5a, 335, 335a, wotlk
+published: true
 editor: markdown
+date: 2023-09-30CEST01:03:36.000Z
 dateCreated: 2023-08-09CEST00:06:01.000Z
 ---
 
@@ -75,6 +75,6 @@ dateCreated: 2023-08-09CEST00:06:01.000Z
 ### MountCreatureID
 <code>Col: 22 &ndash; 23 (uint32)</code>
 
-* col 23: Alliance
-* col 24: Horde
+* col 22: Alliance
+* col 23: Horde
 &nbsp;
