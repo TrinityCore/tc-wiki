@@ -282,8 +282,12 @@ Casts a spell.
   * 4: [creature entry](../world/creature_template#entry) from **dataint**
 * **dataint**:
 Cast type:
-  * 0: normal
-  * 1: triggered
+  * **datalong2** < 4:
+    * 0: normal cast
+    * 1: triggered cast
+  * **datalong2** = 4:
+    * **dataint** > 0: [creature entry](../world/creature_template#entry)
+    * **dataint** < 0: [creature entry](../world/creature_template#entry) + triggered cast
 * [**World Position**](/how-to/worldposition)
 &ndash;
 
