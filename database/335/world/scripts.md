@@ -23,13 +23,13 @@ This table format is used for 2 different tables to control possible scripts act
 | [id](#id-alt) | mediumint | unsigned |  | NO | 0 |  |  |
 | [delay](#delay) | int | unsigned |  | NO | 0 |  |  |
 | [command](#command) | mediumint | unsigned |  | NO | 0 |  |  |
-| [datalong](#other-fields) | mediumint | unsigned |  | NO | 0 |  |  |
-| [datalong2](#other-fields) | int | unsigned |  | NO | 0 |  |  |
-| [dataint](#other-fields) | int | signed |  | NO | 0 |  |  |
-| [x](#other-fields) | float |  |  | NO | 0 |  |  |
-| [y](#other-fields) | float |  |  | NO | 0 |  |  |
-| [z](#other-fields) | float |  |  | NO | 0 |  |  |
-| [o](#other-fields) | float |  |  | NO | 0 |  |  |
+| [datalong](#command) | mediumint | unsigned |  | NO | 0 |  |  |
+| [datalong2](#command) | int | unsigned |  | NO | 0 |  |  |
+| [dataint](#command) | int | signed |  | NO | 0 |  |  |
+| [x](#command) | float |  |  | NO | 0 |  |  |
+| [y](#command) | float |  |  | NO | 0 |  |  |
+| [z](#command) | float |  |  | NO | 0 |  |  |
+| [o](#command) | float |  |  | NO | 0 |  |  |
 | [guid](#guid) <sup>\[1]</sup> | int | signed | PRI | NO | 0 |  | Acts as primary key and is set automatically using the GM command 'wp event add' |
 | [Comment](#comment) | varchar(255) |  |  | NO | '' |  |  |
 
@@ -49,74 +49,437 @@ Delay in seconds before this current step of the script activates. 0 = instant.
 
 ### command
 The type of action performed by the script after **delay** has passed. The value of this field affects what other fields also need to be set.
-The following commands can be used:
-| Value | Name | Comment |
-|-------|------|---------|
-| 0 | TALK | Creature say/whisper/yell/textemote. |
-| 1 | EMOTE | Play emote on creature. |
-| 2 | FIELD_SET | Change the value at an index for the player. |
-| 3 | MOVE_TO | Relocate creature to a destination. |
-| 4 | FLAG_SET | Turns on bits on a flag field at an index for the player. |
-| 5 | FLAG_REMOVE | Turns off bits on a flag field at an index for the player. |
-| 6 | TELEPORT_TO | Teleports the player to a location. |
-| 7 | QUEST_EXPLORED | Satisfies the explore requirement for a quest. |
-| 8 | KILL_CREDIT | Gives kill credit to the player. |
-| 9 | RESPAWN_GAMEOBJECT | Spawns a despawned gameobject. |
-| 10 | TEMP_SUMMON_CREATURE | Temporarily summons a creature. |
-| 11 | OPEN_DOOR | Opens a door gameobject (type 0). |
-| 12 | CLOSE_DOOR | Closes a door gameobject (type 0). |
-| 13 | ACTIVATE_OBJECT | Activates an object. |
-| 14 | REMOVE_AURA | Removes an aura due to a spell. |
-| 15 | CAST_SPELL | Casts a spell. |
-| 16 | PLAY_SOUND | Plays a sound. |
-| 17 | CREATE_ITEM | Creates specified amount of items for the player. |
-| 18 | DESPAWN_SELF | Forces unit to despawn. |
-| 20 | LOAD_PATH | Load path to unit, then unit starts waypoint movement. |
-| 21 | CALLSCRIPT_TO_UNIT | Calls script from one of \*_scripts table with given unit as source. |
-| 22 | KILL | Changes state of the creature to dead and optionally removes its corpse. |
-| 30 | ORIENTATION | Changes unit's orientation (Used in Waypoint Scripts) |
-| 31 | EQUIP | Sets creature equipment. |
-| 32 | MODEL | Sets creature model. |
-| 33 | CLOSE_GOSSIP | Closes gossip window. This command is only used for Gossip Scripts. |
-| 34 | PLAYMOVIE | Plays movie. |
-| 35 | MOVEMENT | Updates creature movement. |
-| 36 | PLAY_ANIMKIT | (NOT ON 3.3.5A, DON'T REUSE) |
 
-&nbsp;
+::: details TALK (0)
+Creature say/whisper/yell/textemote.
 
-### Other Fields
-| command | datalong | datalong2 | dataint | [World Position](/how-to/worldposition) |
-|---------|----------|-----------|---------|------------|
-| 0 | [ChatType](https://github.com/TrinityCore/TrinityCore/blob/3.3.5/src/server/game/Globals/ObjectMgr.h#L135-L145) | talk source: 0 - creature; 1 - player | [broadcast_text id](../world/broadcast_text#id-alt) | - |
-| 1 | [Emote ID](/files/DBC/335/emotes#id-alt) | play emote as: 0 - oneshot; 1 - state | 0 | - |
-| 2 | field index | value to be set | 0 | - |
-| 3 | 0 | time for movement (in seconds?) | 0 | destination |
-| 4 | field index | bitmask to be set | 0 | - |
-| 5 | field index | bitmask to be unset | 0 | - |
-| 6 | destination [Map ID](/files/DBC/335/map#id-alt) | target: 0 - player; 1 - creature | 0 | destination |
-| 7 | [quest ID](../world/quest_template#id-alt) to satisfy | min distance to target to satisfy (min.: 5m) | 0 | - |
-| 8 | [creature entry](../world/creature_template#entry) to credit | granted to: 0 - player; 1 - player+party | 0 | - |
-| 9 | [object guid](../world/gameobject#guid) to spawn | despawn delay in seconds (min.: 5s) | 0 | - |
-| 10 | [creature entry](../world/creature_template#entry) to spawn | despawn delay in seconds | 0 | destination |
-| 11 | [object guid](../world/gameobject#guid) to open | reset delay in milliseconds (min.: 15000ms) | 0 | - |
-| 12 | [object guid](../world/gameobject#guid) to close | reset delay in milliseconds (min.: 15000ms) | 0 | - |
-| 13 | 0 | 0 | 0 | - |
-| 14 | [Spell ID](/files/DBC/335/spell#id-alt) to remove | remove from: 0 - target; 1 - source | 0 | - |
-| 15 | [Spell ID](/files/DBC/335/spell#id-alt) to cast | 0: Source -> Target<br>1: Source -> Source (self cast)<br>2: Target -> Target<br>3: Target -> Source (cast back)<br>4: [creature entry](../world/creature_template#entry) from **dataint** | cast type: 0 - normal; 1 - triggered<br><br><br><br>[creature entry](../world/creature_template#entry) | - |
-| 16 | [SoundEntry ID](/files/DBC/335/soundentries#id-alt) to play | 0x1: play to everyone instead of player<br>0x2: play with distance dependency instead of without| 0 | - |
-| 17 | [item entry](../world/item_template#entry) to create | amount | 0 | - |
-| 18 | despawn delay (in seconds?) | 0 | 0 | - |
-| 20 | waypoint [path id](../world/waypoint_data#id-alt) to load | repeatable: 0 - no; 1 - yes | 0 | - |
-| 21 | [creature guid](../world/creature#guid) to load script on | script **id** | 1: use event_scripts table<br>2: use waypoint_scripts table | - |
-| 22 | 0 | 0 | 0: leave corpse; 1: remove corpse | - |
-| 30 | face: 0 - **o** value; 1 - target | 0 | 0 | 0, 0, 0, **o** (0 &ndash; 2π) |
-| 31 | ID from [creature_equip_template](../world/creature_equip_template#id-alt) | 0 | 0 | - |
-| 32 | [CreatureDisplayInfo ID](/files/DBC/335/creaturedisplayinfo#id-alt) | 0 | 0 | - |
-| 33 | 0 | 0 | 0 | - |
-| 34 | [Movie ID](/files/DBC/335/movie#id-alt) to play | 0 | 0 | - |
-| 35 | MOTION_TYPE: 1 - RANDOM; 2 - WAYPOINT | distance in m for RANDOM_MOTION_TYPE | [path id](../world/waypoint_data#id-alt) for WAYPOINT_MOTION_TYPE| - |
+* **datalong**:
+[ChatType](https://github.com/TrinityCore/TrinityCore/blob/3.3.5/src/server/game/Globals/ObjectMgr.h#L135-L145)
+* **datalong2**:
+Talk source:
+  * 0: creature
+  * 1: player
+* **dataint**:
+[broadcast_text id](../world/broadcast_text#id-alt)
+* [**World Position**](/how-to/worldposition)
+-
 
-&nbsp;
+:::
+
+::: details EMOTE (1)
+Play emote on creature.
+
+* **datalong**:
+[Emote ID](/files/DBC/335/emotes#id-alt)
+* **datalong2**:
+Play emote as:
+  * 0: oneshot
+  * 1: state
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details FIELD_SET (2)
+Change the value at an index for the player.
+
+* **datalong**:
+Field index
+* **datalong2**:
+Value to be set
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details MOVE_TO (3)
+Relocate creature to a destination.
+
+* **datalong**:
+0
+* **datalong2**:
+Time for movement (in seconds?)
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+Destination
+:::
+
+::: details FLAG_SET (4)
+Turns on bits on a flag field at an index for the player.
+
+* **datalong**:
+Field index
+* **datalong2**:
+Bitmask to be set
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details FLAG_REMOVE (5)
+Turns off bits on a flag field at an index for the player.
+
+* **datalong**:
+Field index
+* **datalong2**:
+Bitmask to be unset
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details TELEPORT_TO (6)
+Teleports the player to a location.
+
+* **datalong**:
+Destination [Map ID](/files/DBC/335/map#id-alt)
+* **datalong2**:
+Target:
+  * 0: player
+  * 1: creature
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+Destination
+
+:::
+
+::: details QUEST_EXPLORED (7)
+Satisfies the explore requirement for a quest.
+
+* **datalong**:
+[Quest ID](../world/quest_template#id-alt) to satisfy
+* **datalong2**:
+Minimum distance to target to satisfy (minimum: 5 m)
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details KILL_CREDIT (8)
+Gives kill credit to the player.
+
+* **datalong**:
+[Creature entry](../world/creature_template#entry) to credit
+* **datalong2**:
+Granted to:
+  * 0: player
+  * 1: player and his party
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details RESPAWN_GAMEOBJECT (9)
+Spawns a despawned gameobject.
+
+* **datalong**:
+[Object GUID](../world/gameobject#guid) to spawn
+* **datalong2**:
+Despawn delay in seconds (minimum: 5 s)
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details TEMP_SUMMON_CREATURE (10)
+Temporarily summons a creature.
+
+* **datalong**:
+[Creature entry](../world/creature_template#entry) to spawn
+* **datalong2**:
+Despawn delay in seconds
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+Destination
+
+:::
+
+::: details OPEN_DOOR (11)
+Opens a door gameobject (type 0).
+
+* **datalong**:
+[Object GUID](../world/gameobject#guid) to open
+* **datalong2**:
+Reset delay in milliseconds (minimum: 15000 ms)
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details CLOSE_DOOR (12)
+Closes a door gameobject (type 0).
+
+* **datalong**:
+[Object GUID](../world/gameobject#guid) to close
+* **datalong2**:
+Reset delay in milliseconds (minimum: 15000 ms)
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details ACTIVATE_OBJECT (13)
+Activates an object.
+
+* **datalong**:
+0
+* **datalong2**:
+0
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details REMOVE_AURA (14)
+Removes an aura due to a spell.
+
+* **datalong**:
+[Spell ID](/files/DBC/335/spell#id-alt) to remove
+* **datalong2**:
+Remove from:
+ * 0: target
+ * 1: source
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details CAST_SPELL (15)
+Casts a spell.
+
+* **datalong**:
+[Spell ID](/files/DBC/335/spell#id-alt) to cast
+* **datalong2**:
+ * 0: source to target
+ * 1: source to source (self cast)
+ * 2: target to target
+ * 3: target to source (cast back)
+ * 4: [creature entry](../world/creature_template#entry) from **dataint**
+* **dataint**:
+Cast type:
+ * 0: normal
+ * 1: triggered
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details PLAY_SOUND (16)
+Plays a sound.
+
+* **datalong**:
+[SoundEntry ID](/files/DBC/335/soundentries#id-alt) to play
+* **datalong2**:
+ * 0x1: play to everyone instead of player
+ * 0x2: play with distance falloff
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details CREATE_ITEM (17)
+Creates a specified amount of items for the player.
+
+* **datalong**:
+[Item entry](../world/item_template#entry) to create
+* **datalong2**:
+Amount
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details DESPAWN_SELF (18)
+Forces the unit to despawn.
+
+* **datalong**:
+Despawn delay (in seconds?)
+* **datalong2**:
+0
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details LOAD_PATH (20)
+Loads a path to the unit, then starts waypoint movement.
+
+* **datalong**:
+Waypoint [path ID](../world/waypoint_data#id-alt) to load
+* **datalong2**:
+Repeatable:
+ * 0: no
+ * 1: yes
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details CALLSCRIPT_TO_UNIT (21)
+Calls a script from one of the \*_scripts tables with the given unit as source.
+
+* **datalong**:
+[Creature GUID](../world/creature#guid) to load script on
+* **datalong2**:
+Script **id**
+* **dataint**:
+Source:
+ * 1:`event_scripts table`
+ * 2:`waypoint_scripts table`
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details KILL (22)
+Changes the creature state to dead and optionally removes its corpse.
+
+* **datalong**:
+0
+* **datalong2**:
+0
+* **dataint**:
+ * 0: leave corpse
+ * 1: despawn corpse
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details ORIENTATION (30)
+Changes the unit's orientation. Used in waypoint scripts.
+
+* **datalong**:
+Face:
+ * 0: **o** value
+ * 1: target
+* **datalong2**:
+0
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+0, 0, 0, **o** (0 &ndash; 2π)
+
+:::
+
+::: details EQUIP (31)
+Sets creature equipment.
+
+* **datalong**:
+ID from [creature_equip_template](../world/creature_equip_template#id-alt)
+* **datalong2**:
+0
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details MODEL (32)
+Sets creature model.
+
+* **datalong**:
+[CreatureDisplayInfo ID](/files/DBC/335/creaturedisplayinfo#id-alt)
+* **datalong2**:
+0
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details CLOSE_GOSSIP (33)
+Closes the gossip window. This command is only used for Gossip Scripts.
+
+* **datalong**:
+0
+* **datalong2**:
+0
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details PLAYMOVIE (34)
+Plays a movie.
+
+* **datalong**:
+[Movie ID](/files/DBC/335/movie#id-alt) to play
+* **datalong2**:
+0
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details MOVEMENT (35)
+Updates creature movement.
+
+* **datalong**:
+MOTION_TYPE:
+ + 1: RANDOM
+ + 2: WAYPOINT
+* **datalong2**:
+Distance in metres for RANDOM_MOTION_TYPE
+* **dataint**:
+[Path ID](../world/waypoint_data#id-alt) for WAYPOINT_MOTION_TYPE
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
+
+::: details PLAY_ANIMKIT (36)
+(NOT ON 3.3.5A, DON'T REUSE)
+
+* **datalong**:
+0
+* **datalong2**:
+0
+* **dataint**:
+0
+* [**World Position**](/how-to/worldposition)
+-
+
+:::
 
 ### guid
 Acts as primary key for waypoint_scripts. It is set automatically using the GM command `.wp event add`.
