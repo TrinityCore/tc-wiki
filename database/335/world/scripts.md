@@ -62,7 +62,7 @@ Talk source:
 * **dataint**:
 [broadcast_text id](../world/broadcast_text#id-alt)
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -78,7 +78,7 @@ Play emote as:
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -92,7 +92,7 @@ Value to be set
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -119,7 +119,7 @@ Bitmask to be set
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -133,7 +133,7 @@ Bitmask to be unset
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -163,7 +163,7 @@ Minimum distance to target to satisfy (minimum: 5 m)
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -179,7 +179,7 @@ Granted to:
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -193,7 +193,7 @@ Despawn delay in seconds (minimum: 5 s)
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -221,7 +221,7 @@ Reset delay in milliseconds (minimum: 15000 ms)
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -235,7 +235,7 @@ Reset delay in milliseconds (minimum: 15000 ms)
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -249,7 +249,7 @@ Activates an object.
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -260,12 +260,12 @@ Removes an aura due to a spell.
 [Spell ID](/files/DBC/335/spell#id-alt) to remove
 * **datalong2**:
 Remove from:
- * 0: target
- * 1: source
+  * 0: target
+  * 1: source
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -275,17 +275,17 @@ Casts a spell.
 * **datalong**:
 [Spell ID](/files/DBC/335/spell#id-alt) to cast
 * **datalong2**:
- * 0: source to target
- * 1: source to source (self cast)
- * 2: target to target
- * 3: target to source (cast back)
- * 4: [creature entry](../world/creature_template#entry) from **dataint**
+  * 0: source to target
+  * 1: source to source (self cast)
+  * 2: target to target
+  * 3: target to source (cast back)
+  * 4: [creature entry](../world/creature_template#entry) from **dataint**
 * **dataint**:
 Cast type:
- * 0: normal
- * 1: triggered
+  * 0: normal
+  * 1: triggered
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -295,12 +295,12 @@ Plays a sound.
 * **datalong**:
 [SoundEntry ID](/files/DBC/335/soundentries#id-alt) to play
 * **datalong2**:
- * 0x1: play to everyone instead of player
- * 0x2: play with distance falloff
+  * 0x1: play to everyone instead of player
+  * 0x2: play with distance falloff
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -314,7 +314,7 @@ Amount
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -328,7 +328,7 @@ Despawn delay (in seconds?)
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -339,12 +339,12 @@ Loads a path to the unit, then starts waypoint movement.
 Waypoint [path ID](../world/waypoint_data#id-alt) to load
 * **datalong2**:
 Repeatable:
- * 0: no
- * 1: yes
+  * 0: no
+  * 1: yes
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -357,10 +357,10 @@ Calls a script from one of the \*_scripts tables with the given unit as source.
 Script **id**
 * **dataint**:
 Source:
- * 1:`event_scripts table`
- * 2:`waypoint_scripts table`
+  * 1:`event_scripts` table
+  * 2:`waypoint_scripts` table
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -372,10 +372,10 @@ Changes the creature state to dead and optionally removes its corpse.
 * **datalong2**:
 0
 * **dataint**:
- * 0: leave corpse
- * 1: despawn corpse
+  * 0: leave corpse
+  * 1: despawn corpse
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -384,8 +384,8 @@ Changes the unit's orientation. Used in waypoint scripts.
 
 * **datalong**:
 Face:
- * 0: **o** value
- * 1: target
+  * 0: **o** value
+  * 1: target
 * **datalong2**:
 0
 * **dataint**:
@@ -405,7 +405,7 @@ ID from [creature_equip_template](../world/creature_equip_template#id-alt)
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -419,7 +419,7 @@ Sets creature model.
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -433,7 +433,7 @@ Closes the gossip window. This command is only used for Gossip Scripts.
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -447,7 +447,7 @@ Plays a movie.
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -456,14 +456,14 @@ Updates creature movement.
 
 * **datalong**:
 MOTION_TYPE:
- + 1: RANDOM
- + 2: WAYPOINT
+  * 1: RANDOM
+  * 2: WAYPOINT
 * **datalong2**:
 Distance in metres for RANDOM_MOTION_TYPE
 * **dataint**:
 [Path ID](../world/waypoint_data#id-alt) for WAYPOINT_MOTION_TYPE
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
@@ -477,7 +477,7 @@ Distance in metres for RANDOM_MOTION_TYPE
 * **dataint**:
 0
 * [**World Position**](/how-to/worldposition)
--
+&ndash;
 
 :::
 
