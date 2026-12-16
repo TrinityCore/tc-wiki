@@ -1,10 +1,10 @@
 ---
 title: World Position
-description: 
+description: ''
+tags: ''
 published: true
-date: 2023-10-24T20:33:50.450Z
-tags: 
 editor: markdown
+date: 2023-10-24T20:33:50.450Z
 dateCreated: 2023-10-04T08:09:53.978Z
 ---
 
@@ -12,7 +12,7 @@ dateCreated: 2023-10-04T08:09:53.978Z
 &nbsp;
 
 ## Position
-<div style="float:right;">
+<div style="float:right; background-color:#DDD; border: solid 2px #000; border-radius:10px;">
 
 ![World position axes](/worldposition.svg)
 
@@ -23,6 +23,8 @@ To place a new entity it is easiest to position yourself where it should be spaw
 
 This position information is expressed through the following fields per database table. Some fields may be omitted. (e.g. **z** and **o** are omitted for Quest PoI as they are shapes on a 2D map)
 &nbsp;
+
+<div style="clear:both;"></div>
 
 | Field | Description | Comment |
 | :-: | - | - |
